@@ -5,12 +5,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ゆあだのまとめ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Noto+Sans+JP:wght@300;400;600&display=swap"
+        rel="stylesheet">
     <style>
-        /* 全体のスタイル */
+        :root {
+            --bg-color: #0d0d0d;
+            --text-color: #f2f2f2;
+            --accent-color: #ffffff;
+            --border-color: rgba(255, 255, 255, 0.2);
+            --hover-bg: rgba(255, 255, 255, 0.1);
+        }
+
         body {
-            background-color: #c7c7c7;
-            color: #333333;
-            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(circle at 50% 0%, #1a1a1a 0%, #0d0d0d 70%);
+            color: var(--text-color);
+            font-family: 'Outfit', 'Noto Sans JP', sans-serif;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -18,63 +31,153 @@
             min-height: 100vh;
             margin: 0;
             padding: 20px;
+            overflow-x: hidden;
         }
 
-        /* タイトル */
         h1 {
-            font-size: 1.5rem;
+            font-size: 1.8rem;
             font-weight: 600;
-            margin-bottom: 2rem;
-            letter-spacing: 0.05em;
+            margin-bottom: 2.5rem;
+            letter-spacing: 0.1em;
+            /* text-transform: uppercase; */
+            animation: fadeInDown 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(-20px);
         }
 
-        /* リンクボタンのコンテナ */
         .links {
             width: 100%;
-            max-width: 400px;
+            max-width: 380px;
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 16px;
         }
 
-        /* 各リンクボタン */
         .link-item {
-            display: block;
-            text-align: center;
-            padding: 14px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
             text-decoration: none;
-            color: #000000;
-            border: 1px solid #000000;
-            border-radius: 4px;
-            font-size: 0.95rem;
-            transition: all 0.3s ease;
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease-out forwards;
         }
 
-        /* ホバー時の挙動 */
+        /* アニメーションの時差（Staggered animation） */
+        .link-item:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+
+        .link-item:nth-child(2) {
+            animation-delay: 0.3s;
+        }
+
+        .link-item:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        .link-item:nth-child(4) {
+            animation-delay: 0.5s;
+        }
+
+        .link-item:nth-child(5) {
+            animation-delay: 0.6s;
+        }
+
+        /* ホバー時の背景塗りつぶし用擬似要素 */
+        .link-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--accent-color);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            z-index: -1;
+        }
+
         .link-item:hover {
-            background-color: #0f0f0f;
-            color: #ffffff;
+            color: #000;
+            border-color: var(--accent-color);
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
         }
 
-        /* フッター（任意） */
+        .link-item:hover::before {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
         footer {
-            margin-top: 3rem;
-            font-size: 0.7rem;
-            color: #888888;
+            margin-top: 4rem;
+            font-size: 0.8rem;
+            color: #777;
+            letter-spacing: 0.1em;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 1s forwards;
+            font-weight: 300;
+        }
+
+        /* 各種アニメーションのキーフレーム */
+        @keyframes fadeInDown {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* スマホ向けの微調整 */
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .link-item {
+                padding: 14px;
+                font-size: 0.95rem;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <h1>ゆあだのまとめ</h1>
+    <h1>yuatoz</h1>
 
     <div class="links">
         <a href="https://diary.yuatoz.com/" class="link-item" target="_blank" rel="noopener">Diary</a>
         <a href="https://twitter.com/yourw1110x" class="link-item" target="_blank" rel="noopener">X</a>
         <a href="https://www.pixiv.net/users/13934051" class="link-item" target="_blank" rel="noopener">pixiv</a>
-        <a href="https://poipiku.com/3813880/" class="link-item" target="_blank" rel="noopener">ポイピク</a>
-        <a href="https://marshmallow-qa.com/zgve7v5aijyalgk" class="link-item" target="_blank" rel="noopener">マシュマロ</a>
+        <a href="https://wavebox.me/wave/adwmi15sdymxvarl/" class="link-item" target="_blank" rel="noopener">Wavebox</a>
     </div>
 
     <footer>© ゆあだ</footer>
